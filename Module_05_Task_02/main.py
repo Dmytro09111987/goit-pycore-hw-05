@@ -13,9 +13,9 @@ def sum_profit(text: str, func: Callable[[str], Generator[float, None, None]]) -
     return sum(numbers_generator)
 
 
-if __name__ == "__main__":
-    text = "20.12 or 20.2and 12.28 . 333. and 2.9 or 0.2 and 2 or4.4 and 5.5."
-    total_income = sum_profit(text, generate_numbers)
-    print(f"Загальна сума: {total_income}")
+text = "20.12 or 20.2and 12.28 . 333. and 2.9 or 0.2 and 2 or4.4 and 5.5."
+
+total_income = sum_profit(text, generate_numbers)
+print(f"Загальна сума: {total_income}")
 
 # print
