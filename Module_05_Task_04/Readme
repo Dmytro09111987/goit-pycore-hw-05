@@ -1,1 +1,53 @@
+"""
+Module 05 Task 04
+Доробіть консольного бота помічника з попереднього домашнього завдання та додайте обробку помилок за допомогою механізму декораторів.
 
+Вимоги до завдання:
+Всі помилки введення користувача повинні оброблятися за допомогою декоратора input_error. Цей декоратор відповідає за повернення користувачеві 
+повідомлень типу "Enter user name", "Give me name and phone please" тощо. Декоратор input_error повинен обробляти винятки KeyError, ValueError 
+та IndexError, що виникають у функціях-обробниках (handlers). Коли відбувається виняток декоратор повинен повертати відповідь користувачеві. 
+Виконання програми при цьому не припиняється.
+
+Рекомендації для виконання:
+Як приклад, додамо декоратор input_error з обробкою помилки ValueError:
+
+def input_error(func):
+    def inner(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except ValueError:
+            return "Give me name and phone please."
+
+    return inner
+
+Обгорнемо декоратором функцію add_contact нашого бота, щоб почати обробляти помилку ValueError.
+
+@input_error
+def add_contact(args, contacts):
+    name, phone = args
+    contacts[name] = phone
+    return "Contact added."
+
+Вам потрібно застосувати цей декоратор до інших функцій-обробників команд, а також розширити сам декоратор обробкою винятків інших типів 
+(KeyError, IndexError) із відповідними повідомленнями.
+
+Критерії оцінювання:
+Наявність декоратора input_error, який обробляє помилки введення користувача для всіх команд. Обробка помилок типу KeyError, ValueError, 
+IndexError у функціях за допомогою декоратора input_error. Декоратор input_error успішно застосовано до кожної відповідної функції обробника, 
+і він повертає зрозумілі користувачеві повідомлення про помилки. Коректна реакція бота на різні команди та обробка помилок введення без 
+завершення програми.
+
+Приклад використання:
+При запуску скрипту діалог з ботом повинен бути схожим на цей.
+Enter a command: add
+Enter the argument for the command
+Enter a command: add Bob
+Enter the argument for the command
+Enter a command: add Jime 0501234356
+Contact added.
+Enter a command: phone
+Enter the argument for the command
+Enter a command: all
+Jime: 0501234356 
+Enter a command:
+"""
